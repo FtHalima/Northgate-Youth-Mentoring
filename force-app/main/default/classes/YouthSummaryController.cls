@@ -31,9 +31,14 @@ public with sharing class YouthSummaryController {
         Set<String> homes = new Set<String>();
         for (AccountContactRelation link : [
             SELECT Account.Name FROM AccountContactRelation
-            WHERE ContactId = :person AND IsActive = true AND IsDirect = false
-            AND Account.RecordType.Name LIKE '%Household%' WITH USER_MODE
-        ]) homes.add(link.Account.Name);
+            WHERE ContactId = :person
+            AND IsActive = true
+            AND IsDirect = false
+            AND Roles INCLUDES ('Child')
+            WITH USER_MODE
+        ]) {
+            homes.add(link.Account.Name);
+        }
         Map<Id, String> guardians = new Map<Id, String>();
         Map<Id, String> mentors = new Map<Id, String>();
         for (ContactContactRelation link : [
