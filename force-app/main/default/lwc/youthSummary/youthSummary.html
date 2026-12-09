@@ -1,0 +1,42 @@
+<template>
+    <template lwc:if={summary}>
+        <lightning-card title="Youth Summary" icon-name="standard:people">
+            <div class="body">
+                <header>
+                    <h2>{summary.name}</h2>
+                    <span>{summary.household}</span>
+                </header>
+                <div class="guardian"><strong>Guardian</strong> {summary.guardians}</div>
+                <div class="programs">
+                    <template for:each={summary.enrollments} for:item="item">
+                        <section key={item.name}>
+                            <h3>{item.name}</h3>
+                            <span class="status">{item.status}</span>
+                            <div lwc:if={item.start} class="muted">Enrollment date · {item.start}</div>
+                        </section>
+                    </template>
+                    <section>
+                        <h3>Mentor</h3>
+                        <p>{summary.mentor}</p>
+                        <h3>Last recorded meeting</h3>
+                        <p>{summary.latest}</p>
+                        <div lwc:if={summary.previous} class="muted">Earlier · {summary.previous}</div>
+                        <div lwc:if={summary.overdue} class="warning">Follow up · 3+ weeks since the last recorded meeting</div>
+                    </section>
+                    <section>
+                        <h3>Study Hall this term</h3>
+                        <p>{summary.count} {summary.unit}</p>
+                        <div class="muted">Since {summary.termStart}</div>
+                        <h3>Last Saturday · {summary.lastSaturday}</h3>
+                        <p>{summary.attendance}</p>
+                    </section>
+                </div>
+            </div>
+        </lightning-card>
+    </template>
+    <template lwc:elseif={failed}>
+        <div class="slds-box slds-theme_default" role="alert">
+            Youth Summary could not load. Refresh the page or ask your administrator to check record and field access.
+        </div>
+    </template>
+</template>

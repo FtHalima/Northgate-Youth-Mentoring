@@ -1,0 +1,13 @@
+.body { padding: 0 1rem; color: #17324d; }
+header { background: #edf6fb; padding: 1rem; border-radius: .5rem; }
+h2 { font-size: 1.35rem; font-weight: 700; }
+.guardian { padding: .8rem 0; }
+strong { margin-right: .5rem; }
+.programs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+section { border-top: 1px solid #d7e1ea; padding: .85rem 0; }
+h3 { color: #445d73; font-weight: 600; margin-bottom: .35rem; }
+h3:not(:first-child) { margin-top: 1rem; }
+p { font-size: 1rem; font-weight: 600; }
+.status { display: inline-block; background: #e7f4f2; color: #155d56; border-radius: .4rem; padding: .2rem .55rem; }
+.muted { margin-top: .35rem; color: #505f70; }
+.warning { margin-top: .75rem; background: #fff2d3; color: #743e00; padding: .6rem; border-radius: .35rem; }
